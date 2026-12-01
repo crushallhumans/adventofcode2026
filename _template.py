@@ -110,7 +110,7 @@ if __name__ == '__main__':
             m.hexdigest() == '8d4305a1b8b8f9c0ca17cd8a6b7a4f8e708ed1552dc479922bc4bb03501489e8'
         ):
             username = 'conrad.rushing'
-        challenge_path = 'toast/crushallhumans-repos/adventofcode'
+            challenge_path = 'toast/crushallhumans-repos/adventofcode'
         print ('hostname str :',hostname)
         print ('hostname hash:', m.hexdigest())
 
