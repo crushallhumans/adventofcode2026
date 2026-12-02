@@ -1,7 +1,7 @@
-# systemcheck2026
+# adventofcode2026
 # crushallhumans
-# puzzle N
-# 12/n/2026
+# puzzle 1
+# 12/01/2026
 
 import os
 import re

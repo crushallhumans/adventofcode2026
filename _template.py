@@ -1,4 +1,4 @@
-# systemcheck2026
+# adventofcode2026
 # crushallhumans
 # puzzle N
 # 12/n/2026
@@ -101,7 +101,7 @@ if __name__ == '__main__':
         DEBUG = False
 
         username = 'crushing'
-        challenge_path = 'Development/crushallhumans/adventofcode'
+        challenge_path = 'Development/crushallhumans/adventofcode_bucket/adventofcode'
         m = hashlib.sha256()
         hostname = socket.gethostname()
         m.update(hostname.encode('utf8'))
