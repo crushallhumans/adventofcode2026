@@ -308,7 +308,7 @@ def one_star(param_set, reprocessed = False, is_two_star = False):
                 if tt in param_set['coordinates']:
                     squared[tt] = True
             if DEBUG: P(cct)
-            if DEBUG: time.sleep(0.025)
+            if DEBUG: time.sleep(0.25)
             if DEBUG: clear_terminal()
             if len(squared.keys()) == 3:
                 c += 1
@@ -394,7 +394,7 @@ class testCase(unittest.TestCase):
 
     def test_one_star(self):
         global DEBUG
-        DEBUG = False
+        DEBUG = True
         for i in TEST_CASES_ONE:
             self.assertEqual(
                 one_star(i[0]),
@@ -415,7 +415,7 @@ class testCase(unittest.TestCase):
 if __name__ == '__main__':
     try:
         sys.argv[1]
-        DEBUG = False
+        DEBUG = True
 
         username = 'crushing'
         challenge_path = 'Development/crushallhumans/adventofcode_bucket/adventofcode'

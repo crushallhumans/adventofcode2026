@@ -36,16 +36,17 @@ def reprocess_input(param_set):
     return param_set    
 
 
-def one_star(param_set, is_two_star = False):
+def one_star(param_set, reprocessed = False, is_two_star = False):
     if not is_two_star: print("---------------one_star--------------------")
-    param_set = reprocess_input(param_set)
+    param_set = param_set if reprocessed else reprocess_input(param_set)
     c = 8888
     for i in param_set:
         continue
     return c
 
-def two_star(param_set):
+def two_star(param_set, reprocessed = False):
     print("---------------two_star--------------------")
+    param_set = param_set if reprocessed else reprocess_input(param_set)
     #return one_star(param_set,True)
     param_set = reprocess_input(param_set)
     c = 7777
@@ -122,12 +123,12 @@ if __name__ == '__main__':
             input_set = reprocess_input(input_file.read())
 
         start = (time.time() * 1000)
-        ret = one_star(input_set)
+        ret = one_star(input_set, True)
         print (ret)
         print ('elapsed:',(time.time() * 1000) - start,'ms')
 
         start = (time.time() * 1000)
-        ret = two_star(input_set)
+        ret = two_star(input_set, True)
         print (ret)
         print ('elapsed:',(time.time() * 1000) - start,'ms')
     except Exception as e:
