@@ -110,12 +110,40 @@ def two_star(param_set, reprocessed = False):
                 # extend boolean: connects to prior and exactly one outer
             # build inner
             # repeat flipping inner for outer
+
+
     # for 1,2,3, find the coordinate transform from their current to:
         # transform is flips and rotations
         #'1':(47,30),
         #'2':(29,59),
         #'3':(56,35)
     # find the transform that is the same between all 3, and apply to coordinate 2026
+
+# # Orthogonal Procrustes from Gemini:
+# import numpy as np
+
+# # Grid dimensions (e.g., 10 columns x 8 rows, indexed 0..9 and 0..7)
+# W, H = 10, 8
+
+# # Known reference points from the grid before and after the flip/rotation
+# # (Use at least 2 non-collinear points, such as two corners)
+# src_refs = np.array([[0, 0], [9, 0]], dtype=np.float64)
+# dst_refs = np.array([[7, 0], [7, 9]], dtype=np.float64)  # Example: 90° CW rotation
+
+# # 1. Calculate centers (swap W and H for dst if dimensions rotated)
+# c_src = np.array([(W - 1) / 2.0, (H - 1) / 2.0])
+# c_dst = np.array([(H - 1) / 2.0, (W - 1) / 2.0])  # Use c_src if grid wasn't rotated 90°/270°
+
+# # 2. Solve Orthogonal Procrustes on centered points
+# U, _, Vt = np.linalg.svd((src_refs - c_src).T @ (dst_refs - c_dst))
+# Q = Vt.T @ U.T
+
+# # 3. Transform your single target point
+# target_pt = np.array([2, 3], dtype=np.float64)
+# new_pt = Q @ (target_pt - c_src) + c_dst
+
+# # Round to nearest integer grid index
+# print("New grid coordinate:", np.rint(new_pt).astype(int))
 
 
 
