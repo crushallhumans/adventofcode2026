@@ -1,7 +1,7 @@
 # adventofcode2026
 # crushallhumans
 # puzzle 4
-# 12/04/2026
+# 12/04/2026 - 12/06/2026
 
 import os
 import re
